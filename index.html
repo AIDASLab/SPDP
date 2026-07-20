@@ -119,10 +119,16 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <figure class="image">
-        <img src="./static/images/teaser_roofline.png"
-             alt="Roofline analysis on an A10G GPU: GEMM output-width scaling and SpMV sparsity scaling">
-      </figure>
+      <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;justify-content:center;margin-top:0;">
+          <figure class="image" style="flex:1 1 300px;margin:0;">
+            <img src="./static/images/fig1a_roofline_gemm.svg" alt="Output width scaling in dense GEMM">
+            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(a)</b> Output width scaling in dense GEMM</figcaption>
+          </figure>
+          <figure class="image" style="flex:1 1 300px;margin:0;">
+            <img src="./static/images/fig1b_roofline_spmv.svg" alt="Sparsity scaling in SpMV">
+            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(b)</b> Sparsity scaling in SpMV</figcaption>
+          </figure>
+        </div>
       <h2 class="subtitle has-text-centered" style="margin-top: 20px;">
         Roofline analysis on an A10G GPU. Decode&rsquo;s narrow GEMM (small output width) is
         memory-bound, while higher sparsity lifts SpMV compute intensity &mdash; motivating SPDP&rsquo;s
@@ -200,10 +206,16 @@
             practically attainable.
           </p>
         </div>
-        <figure class="image">
-          <img src="./static/images/motivation_ppl.png" style="margin: 30px auto 0 auto;"
-               alt="Perplexity vs. sparsity: combined static-dynamic pruning attains the lowest perplexity across all sparsity levels">
-        </figure>
+        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;justify-content:center;margin-top:30px;">
+          <figure class="image" style="flex:1 1 300px;margin:0;">
+            <img src="./static/images/fig2a_ppl_combined.svg" alt="PPL under combined pruning">
+            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(a)</b> PPL under combined pruning</figcaption>
+          </figure>
+          <figure class="image" style="flex:1 1 300px;margin:0;">
+            <img src="./static/images/fig2b_ppl_methods.svg" alt="PPL across pruning methods">
+            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(b)</b> PPL across pruning methods</figcaption>
+          </figure>
+        </div>
         <h3 class="has-text-centered" style="margin-top: 16px;">
           Perplexity comparison across pruning strategies. (a) Combined pruning is best at moderate
           sparsity; (b) unified SP+DP (SPDP) yields the lowest perplexity across all sparsity levels,
@@ -241,10 +253,16 @@
               Tiled-CBC weights.</li>
           </ul>
         </div>
-        <figure class="image">
-          <img src="./static/images/method_tiled_cbc.png" style="margin: 40px auto 0 auto;"
-               alt="Overview of SPDP: Tiled-CBC format with the spMspV (decode) and SpMM (prefill) kernels">
-        </figure>
+        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;justify-content:center;margin-top:40px;">
+          <figure class="image" style="flex:1 1 300px;margin:0;">
+            <img src="./static/images/fig4a_tiled_cbc.svg" alt="Overview of the Tiled-CBC format">
+            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(a)</b> Overview of the Tiled-CBC format</figcaption>
+          </figure>
+          <figure class="image" style="flex:1 1 300px;margin:0;">
+            <img src="./static/images/fig4b_design_overview.svg" alt="Design overview of SPDP">
+            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(b)</b> Design overview of SPDP</figcaption>
+          </figure>
+        </div>
         <h3 class="has-text-centered" style="margin-top: 20px;">
           (a) The Tiled-CBC format and (b) the SPDP design overview: a single compressed
           representation feeds a Tensor-Core SpMM kernel during prefill and a CUDA-core spMspV
@@ -279,7 +297,7 @@
           </p>
         </div>
         <figure class="image">
-          <img src="./static/images/kernel_benchmark.png" style="margin: 20px auto 0 auto;"
+          <img src="./static/images/fig7_kernel_speedup.png" style="margin: 20px auto 0 auto;"
                alt="SPDP-spMspV kernel speedup vs. cuBLAS_TC across a 0-90% static-sparsity sweep on the A10G GPU">
         </figure>
         <h3 class="has-text-centered" style="margin-top: 16px;">
@@ -308,7 +326,7 @@
           </p>
         </div>
         <figure class="image">
-          <img src="./static/images/results_fig11.png" style="margin: 20px auto 0 auto;"
+          <img src="./static/images/fig11_tpot_vs_sparsity.svg" style="margin: 20px auto 0 auto;"
                alt="Sparsity ratio vs. TPOT across A10G, L4, and L40S for SPDP and SpInfer">
         </figure>
         <h3 class="has-text-centered" style="margin-top: 12px; margin-bottom: 24px;">
