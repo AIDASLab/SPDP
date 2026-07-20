@@ -6,10 +6,16 @@
 
 *PVLDB Vol. 19, No. 11 (VLDB 2026)*
 
-<!-- arXiv badge is intentionally not linked: the preprint is not published yet. -->
-<img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv (coming soon)">
-[![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://aidaslab.github.io/SPDP/)
-[![Code](https://img.shields.io/badge/GitHub-Code-black.svg)](https://github.com/AIDASLab/SPDP)
+<!-- arXiv badge intentionally unlinked: the preprint is not published yet. -->
+<p align="center">
+  <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv (coming soon)">
+  <a href="https://aidaslab.github.io/SPDP/">
+    <img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page">
+  </a>
+  <a href="https://github.com/AIDASLab/SPDP">
+    <img src="https://img.shields.io/badge/GitHub-Code-black.svg" alt="Code">
+  </a>
+</p>
 
 </div>
 
