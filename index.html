@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Meta: paper description and keywords -->
+  <meta name="description"
+        content="SPDP: a unified sparse-inference framework that integrates unstructured static pruning with input-adaptive dynamic pruning for efficient LLM inference on GPUs.">
+  <meta name="keywords" content="LLM inference, weight pruning, static pruning, dynamic pruning, sparsity, GPU kernels, spMspV, SpMM, autoregressive decoding, efficient inference">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Paper title -->
+  <title>Unified Static&ndash;Dynamic Pruning for Efficient LLM Inference</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.ico">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://aidas.snu.ac.kr">
+        <span class="icon"><i class="fas fa-home"></i></span>
+        <div style="padding-left:5px;">AIDAS Lab</div>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <!-- Paper Title -->
+          <h1 class="title is-1 publication-title">Unified Static&ndash;Dynamic Pruning<br>for Efficient LLM Inference</h1>
+
+          <!-- Conference Name and Year -->
+          <h1 class="title is-4 publication-title" style="color: #FF0066;">
+            PVLDB 2026 <!-- TODO: confirm exact "Proc. VLDB Endowment, Vol. XX" once assigned -->
+          </h1>
+
+          <!-- Authors and Affiliations -->
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="mailto:jhkim00@snu.ac.kr">Jinhyeok Kim</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="mailto:leeyejoon@snu.ac.kr">Yejoon Lee</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="mailto:jaeyoung.do@snu.ac.kr">Jaeyoung Do</a><sup>1,&#9993;</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Seoul National University</span>
+            <br><span class="is-size-6">&#9993; Corresponding author</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper Link. TODO: point to the camera-ready PDF / PVLDB DOI when available -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv Link. TODO: add arXiv id if/when posted; else remove -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. TODO: create/transfer repo to AIDASLab org before publishing -->
+              <span class="link-block">
+                <a href="https://github.com/AIDASLab/SPDP"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <!-- Model / Demo / Dataset buttons removed: no released model, live demo,
+                   or dataset for this work. Re-add if any become available. -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <figure class="image">
+        <img src="./static/images/teaser_roofline.png"
+             alt="Roofline analysis on an A10G GPU: GEMM output-width scaling and SpMV sparsity scaling">
+      </figure>
+      <h2 class="subtitle has-text-centered" style="margin-top: 20px;">
+        Roofline analysis on an A10G GPU. Decode&rsquo;s narrow GEMM (small output width) is
+        memory-bound, while higher sparsity lifts SpMV compute intensity &mdash; motivating SPDP&rsquo;s
+        unified static&ndash;dynamic pruning.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<!-- Paper abstract -->
+<section class="hero is-light ">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full-width">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="column has-text-justified" style="padding: 0;">
+            <p>
+              The increasing deployment of large language models (LLMs) has magnified the
+              computational and memory bottlenecks of autoregressive decoding, where low
+              compute intensity and bandwidth-bound kernels dominate inference cost. Weight
+              pruning offers a promising remedy, but existing methods remain confined to
+              either <em>static pruning</em> (SP)&mdash;which permanently removes redundant
+              weights but lacks adaptivity&mdash;or <em>dynamic pruning</em> (DP)&mdash;which
+              adapts to input sparsity but introduces runtime irregularity. This paper
+              presents <strong>SPDP</strong>, a unified sparse-inference framework that
+              integrates unstructured SP with input-adaptive DP for efficient LLM inference
+              on GPUs.
+            </p>
+            <p>
+              SPDP co-designs a new <strong>Tiled-Column-wise Bitmap Compressed (Tiled-CBC)</strong>
+              format and two complementary GPU kernels: (1) a CUDA-core <strong>spMspV</strong>
+              kernel featuring Hybrid Activation-aware Dynamic Shared-Memory Bitmap Decoding
+              (HAD-SMBD) for fine-grained, runtime activation skipping, and (2) a Tensor-Core
+              <strong>SpMM</strong> kernel optimized for prefill computation. This joint
+              format&ndash;kernel design harmonizes static and dynamic sparsity, maintaining
+              bandwidth-efficient memory access and high compute intensity under both phases of
+              LLM inference. Comprehensive evaluations on inference-optimized GPUs demonstrate
+              that SPDP achieves <strong>1.24&times;&ndash;1.37&times; average speedup (up to
+              2.51&times;)</strong> over state-of-the-art sparse frameworks such as SpInfer,
+              while matching perplexity with up to <strong>25% higher sparsity</strong>. SPDP
+              advances the inference efficiency&ndash;quality Pareto frontier, showing that
+              unified static&ndash;dynamic pruning can deliver substantial throughput and
+              performance-per-watt improvements in large-scale LLM serving.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Motivation -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Motivation</h2>
+        <div class="content has-text-justified">
+          <p>
+            <strong>Static pruning (SP)</strong> permanently removes redundant weights but is
+            <em>input-agnostic</em>, so quality erodes as sparsity grows. <strong>Dynamic pruning
+            (DP)</strong> adaptively zeros activations per input, but is coarse-grained (column-level)
+            and keeps the dense weights resident in memory. The two are complementary&mdash;so a
+            natural question is whether they can be <em>jointly</em> employed to push the
+            speed&ndash;quality Pareto frontier further than either alone.
+          </p>
+          <p>
+            The perplexity evidence says yes. On Llama2-7B (WikiText), combined pruning attains its
+            <em>lowest</em> perplexity at <strong>moderate total sparsity (~0.3&ndash;0.4)</strong>
+            rather than at either extreme, and unified SP+DP (SPDP) sustains the lowest perplexity
+            across <em>all</em> sparsity levels. The margin over static-only Wanda widens sharply beyond
+            ~0.5&mdash;precisely the aggressive-sparsity regime where meaningful speedups become
+            practically attainable.
+          </p>
+        </div>
+        <figure class="image">
+          <img src="./static/images/motivation_ppl.png" style="margin: 30px auto 0 auto;"
+               alt="Perplexity vs. sparsity: combined static-dynamic pruning attains the lowest perplexity across all sparsity levels">
+        </figure>
+        <h3 class="has-text-centered" style="margin-top: 16px;">
+          Perplexity comparison across pruning strategies. (a) Combined pruning is best at moderate
+          sparsity; (b) unified SP+DP (SPDP) yields the lowest perplexity across all sparsity levels,
+          while static-only Wanda diverges at high sparsity.
+        </h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Method -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified">
+          <p>
+            SPDP is built around a single design principle: <em>make static and dynamic
+            sparsity work through one representation and one execution model</em>, so that
+            both prefill and decode stay efficient. It maps three design challenges to three
+            co-designed components.
+          </p>
+          <ul>
+            <li><strong>Tiled-CBC format.</strong> A Tiled-Column-wise Bitmap Compressed layout
+              stores unstructured statically-pruned weights as regular tiles with per-column
+              bitmaps, so a single compressed representation is reused across prefill and
+              decode without reformatting.</li>
+            <li><strong>SPDP-spMspV kernel (decode).</strong> A CUDA-core sparse matrix &times;
+              sparse vector kernel with <em>Hybrid Activation-aware Dynamic Shared-Memory
+              Bitmap Decoding (HAD-SMBD)</em> that skips redundant activation columns at
+              runtime, exploiting input-dependent sparsity in the bandwidth-bound decode phase.</li>
+            <li><strong>SPDP-SpMM kernel (prefill).</strong> A Tensor-Core sparse matrix &times;
+              matrix kernel that keeps prefill compute-efficient while reusing the same
+              Tiled-CBC weights.</li>
+          </ul>
+        </div>
+        <figure class="image">
+          <img src="./static/images/method_tiled_cbc.png" style="margin: 40px auto 0 auto;"
+               alt="Overview of SPDP: Tiled-CBC format with the spMspV (decode) and SpMM (prefill) kernels">
+        </figure>
+        <h3 class="has-text-centered" style="margin-top: 20px;">
+          (a) The Tiled-CBC format and (b) the SPDP design overview: a single compressed
+          representation feeds a Tensor-Core SpMM kernel during prefill and a CUDA-core spMspV
+          kernel during decode.
+        </h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kernel-Level Benchmark -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Kernel-Level Benchmark</h2>
+        <div class="content has-text-justified">
+          <p>
+            We first benchmark the SPDP-spMspV decode kernel directly against six baselines&mdash;the
+            Tensor-Core dense <code>cuBLAS</code>, <code>cuSPARSE</code>, Sputnik, SparTA, Flash-LLM,
+            and the state-of-the-art <code>SpInfer</code>&mdash;with all speedups normalized to the
+            Tensor-Core <code>cuBLAS</code> baseline, over LLM projection-matrix shapes.
+          </p>
+          <p>
+            On the <strong>A10G</strong> GPU, SPDP-spMspV achieves <strong>1.88&times;</strong> average
+            speedup over <code>cuBLAS</code> and <strong>1.24&times;</strong> over <code>SpInfer</code>
+            (up to 3.32&times; and 1.70&times;). On the <strong>L4</strong> GPU, average speedups reach
+            <strong>2.11&times;</strong> and <strong>1.37&times;</strong> (up to 3.52&times; and
+            2.52&times;). The advantage is largest in the moderate <strong>30&ndash;50%</strong>
+            static-sparsity regime targeted by practical LLM inference (shaded), where DP contributes
+            input-dependent column skipping on top of static compression.
+          </p>
+        </div>
+        <figure class="image">
+          <img src="./static/images/kernel_benchmark.png" style="margin: 20px auto 0 auto;"
+               alt="SPDP-spMspV kernel speedup vs. cuBLAS_TC across a 0-90% static-sparsity sweep on the A10G GPU">
+        </figure>
+        <h3 class="has-text-centered" style="margin-top: 16px;">
+          SPDP-spMspV kernel speedup over the Tensor-Core <code>cuBLAS</code> baseline on A10G, sweeping
+          static sparsity 0&ndash;90% with DP fixed at 30%. The shaded band marks the moderate-sparsity
+          regime targeted by LLM inference.
+        </h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">End-to-End Results</h2>
+        <div class="content has-text-justified">
+          <p>
+            At matched perplexity, SPDP reaches up to <strong>25% higher total sparsity</strong>
+            than static-only pruning (SpInfer / Wanda) while delivering lower time-per-output-token
+            (TPOT), across A10G, L4, and L40S GPUs. Because dynamic pruning is essentially
+            &ldquo;free&rdquo; in quality, SPDP moves further along the efficiency&ndash;quality
+            Pareto frontier than either static or dynamic pruning alone.
+          </p>
+        </div>
+        <figure class="image">
+          <img src="./static/images/results_fig11.png" style="margin: 20px auto 0 auto;"
+               alt="Sparsity ratio vs. TPOT across A10G, L4, and L40S for SPDP and SpInfer">
+        </figure>
+        <h3 class="has-text-centered" style="margin-top: 12px; margin-bottom: 24px;">
+          Sparsity ratio vs. TPOT across GPUs. SPDP reduces TPOT while maintaining reasonable
+          perplexity, whereas static-only pruning diverges beyond ~65% sparsity.
+        </h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{kim2026spdp,
+  author    = {Jinhyeok Kim and Yejoon Lee and Jaeyoung Do},
+  title     = {Unified Static--Dynamic Pruning for Efficient LLM Inference},
+  journal   = {Proceedings of the VLDB Endowment (PVLDB)},
+  volume    = {XX},   %% TODO: fill volume
+  number    = {X},    %% TODO: fill issue
+  pages     = {XXX--XXX},
+  year      = {2026},
+  doi       = {XX.XX/XXX.XX}
+}</code></pre>
+  </div>
+</section>
+
+<!-- Footer (Don't change) -->
+<footer class="footer" style="padding-bottom: 40px;">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>, licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+        <div class="content has-text-centered">
+          <a href="https://en.snu.ac.kr">
+            <img src="./static/images/snu_logo.png" alt="Logo" style="max-height: 48px; margin: 6px 10px;">
+          </a>
+          <a href="https://aidas.snu.ac.kr">
+            <img src="./static/images/aidaslab_logo.png" alt="Logo" style="max-height: 36px; margin: 10px 30px;">
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
