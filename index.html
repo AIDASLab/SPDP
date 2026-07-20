@@ -253,20 +253,23 @@
               Tiled-CBC weights.</li>
           </ul>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;justify-content:center;margin-top:40px;">
-          <figure class="image" style="flex:1 1 300px;margin:0;">
-            <img src="./static/images/fig4a_tiled_cbc.svg" alt="Overview of the Tiled-CBC format">
-            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(a)</b> Overview of the Tiled-CBC format</figcaption>
-          </figure>
-          <figure class="image" style="flex:1 1 300px;margin:0;">
-            <img src="./static/images/fig4b_design_overview.svg" alt="Design overview of SPDP">
-            <figcaption class="has-text-centered is-size-6" style="margin-top:.6rem;"><b>(b)</b> Design overview of SPDP</figcaption>
-          </figure>
-        </div>
-        <h3 class="has-text-centered" style="margin-top: 20px;">
-          (a) The Tiled-CBC format and (b) the SPDP design overview: a single compressed
-          representation feeds a Tensor-Core SpMM kernel during prefill and a CUDA-core spMspV
-          kernel during decode.
+        <figure class="image" style="margin: 40px auto 0 auto; max-width: 62%;">
+          <img src="./static/images/fig4a_tiled_cbc.svg"
+               alt="Overview of the Tiled-CBC format">
+        </figure>
+        <h3 class="has-text-centered is-size-6" style="margin-top: 12px;">
+          <b>(a)</b> The <b>Tiled-CBC</b> format &mdash; nonzeros within each GTile are stored in
+          column-major order using a hierarchical layout.
+        </h3>
+
+        <figure class="image" style="margin: 44px auto 0 auto;">
+          <img src="./static/images/fig4b_design_overview.svg"
+               alt="Design overview of SPDP">
+        </figure>
+        <h3 class="has-text-centered is-size-6" style="margin-top: 12px;">
+          <b>(b)</b> <b>Design overview</b> &mdash; one compressed representation feeds the
+          Tensor-Core <b>SpMM</b> kernel during prefill and the CUDA-core <b>spMspV</b> kernel
+          during decode.
         </h3>
       </div>
     </div>
