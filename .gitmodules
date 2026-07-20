@@ -1,0 +1,6 @@
+[submodule "extension-pytorch/csrc/spdp-kernel/third_party/sputnik"]
+	path = extension-pytorch/csrc/spdp-kernel/third_party/sputnik
+	url = https://github.com/google-research/sputnik.git
+[submodule "extension-pytorch/csrc/spdp-kernel/third_party/glog"]
+	path = extension-pytorch/csrc/spdp-kernel/third_party/glog
+	url = https://github.com/google/glog.git

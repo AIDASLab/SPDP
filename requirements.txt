@@ -1,0 +1,11 @@
+torch==2.8.0
+numpy
+matplotlib
+pandas
+setuptools
+transformers==4.57.5
+lm-eval
+lm-eval[ruler]
+# optimum-quanto==0.2.7 # Please install via repo
+bs4
+html2text

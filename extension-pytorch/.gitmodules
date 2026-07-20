@@ -1,0 +1,6 @@
+[submodule "csrc/spdp-kernel/third_party/sputnik"]
+	path = csrc/spdp-kernel/third_party/sputnik
+	url = https://github.com/google-research/sputnik.git
+[submodule "csrc/spdp-kernel/third_party/glog"]
+	path = csrc/spdp-kernel/third_party/glog
+	url = https://github.com/google/glog.git

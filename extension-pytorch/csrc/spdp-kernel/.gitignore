@@ -1,0 +1,29 @@
+**/*.o
+**/*.so
+**/*.ncu-rep
+**/*.log
+**/*.csv
+**/*.pdf
+third_party/cusparselt
+kernel_benchmark/spmm_test_cusparse
+kernel_benchmark/spmm_test
+kernel_benchmark/spmm_test_spdp_v2_only
+kernel_benchmark/spmm_test_spdp_v3_only
+kernel_benchmark/spmm_test_spdp_v3_int4_only
+kernel_benchmark/spmm_test_spdp_v3_nodp_flat_only
+kernel_benchmark/spmm_test_spdp_v4_only
+kernel_benchmark/spmm_test_spdp_v4_int4_only
+kernel_benchmark/spmm_test_spdp_v5
+kernel_benchmark/spmm_test_spdp_v5_only
+kernel_benchmark/spmm_test_spmm_v3_only
+kernel_benchmark/spmm_test_spmm_v3
+kernel_benchmark/cusparse_mtx_bench
+kernel_benchmark/sputnik_mtx_bench
+kernel_benchmark/spdp_mtx_bench
+kernel_benchmark/spmm_test_sparta
+kernel_benchmark/spmm_test_sputnik
+# kernel_benchmark/main_res.csv
+# kernel_benchmark/cusparse_performance_results.csv
+# kernel_benchmark/sputnik_performance_results.csv
+# kernel_benchmark/SparTA_performance_results.csv
+kernel_benchmark/ncu/

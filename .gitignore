@@ -1,0 +1,86 @@
+TEAL/models/
+TEAL/gpt-fast/model_gptfast
+TEAL/wandb/
+TEAL/results/
+TEAL/benchmark/ruler_data/data/
+TEAL/llm_weights/
+
+wanda/out/
+wanda/llm_weights/
+_*.py
+llm_weights/
+prune_llm/
+teal/
+results/
+
+# ruler_data generated artifacts
+TEAL/benchmark/ruler_data/data/
+TEAL/benchmark/ruler_data/**/*.jsonl
+
+# downloaded raw corpora for synthetic tasks
+TEAL/benchmark/ruler_data/synthetic/json/PaulGrahamEssays.json
+TEAL/benchmark/ruler_data/synthetic/json/squad.json
+TEAL/benchmark/ruler_data/synthetic/json/hotpotqa.json
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.env
+.venv/
+
+# Distribution / packaging
+**/build/
+dist/
+*.egg-info
+*.egg-info/
+*.egg.info
+*.egg.info/
+
+# Ninja files
+.ninja_deps
+.ninja_log
+compile_commands.json
+
+# Logs
+*.log
+*.csv
+*.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Profile files
+nsys_result/
+*.nsys-rep
+*.sqlite
+*.ncu-rep
+
+# local machine config / generated reports
+env.local.sh
+*.html
+
+# --- generated benchmark artefacts (regenerable; do NOT commit) ---
+**/kernel_benchmark/mtx/tcbc_cache/
+**/kernel_benchmark/mtx/*.tcbc
+**/third_party/cusparselt/
+TEAL/benchmark/ruler_data/
+**/spmm_test_spdp_v5_only
+**/spmm_test_spmm_v3_only
+**/spmm_test_cusparse
+**/spmm_test_sparta
+**/spmm_test_sputnik
+**/spmm_flash_llm_only
+**/*_mtx_bench
+
+# --- runtime outputs from model runners / analysis helpers ---
+transformers-spdp/spdp_utils/plots/
+transformers-spdp/spdp_utils/results*/
+**/ttft_tpot_*.json
+
+# editor / IDE
+.vscode/
+.idea/
