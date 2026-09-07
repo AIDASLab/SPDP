@@ -6,9 +6,10 @@
 
 *PVLDB Vol. 19, No. 11 (VLDB 2026)*
 
-<!-- arXiv badge intentionally unlinked: the preprint is not published yet. -->
 <p align="center">
-  <img src="https://img.shields.io/badge/arXiv-Paper-b31b1b.svg" alt="arXiv (coming soon)">
+  <a href="https://arxiv.org/abs/2607.21985">
+    <img src="https://img.shields.io/badge/arXiv-2607.21985-b31b1b.svg" alt="arXiv:2607.21985">
+  </a>
   <a href="https://aidaslab.github.io/SPDP/">
     <img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page">
   </a>
